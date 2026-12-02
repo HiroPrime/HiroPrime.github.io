@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Charlie Lovell — Product designer &amp; solo developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Charlie Lovell, a product designer and solo developer who directs AI as her studio. Selected work: dot, Prime Portal, Save Point, Merge Merch, and an in-progress arcade."
+    />
+    <meta name="author" content="Charlie Lovell" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://hiroprime.github.io/" />
+    <meta property="og:title" content="Charlie Lovell — Product designer &amp; solo developer" />
+    <meta
+      property="og:description"
+      content="Selected work: dot, Prime Portal, Save Point, Merge Merch, and an in-progress arcade."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hiroprime.github.io/" />
+    <meta property="og:image" content="https://hiroprime.github.io/images/arcade.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="favicon-32.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to projects</a>
+    <header>
+      <div class="wrap">
+        <p class="mark"><i aria-hidden="true"></i> Portfolio</p>
+        <h1>Charlie Lovell</h1>
+        <p class="tagline">Product designer &amp; solo developer, directing AI as my studio</p>
+        <div class="intro">
+          <p>
+            I design products and their architecture, then direct AI coding agents to help build them.
+            Before this work I spent years in inventory and data analytics at Johnson &amp; Johnson,
+            FedEx Supply Chain, and Gap, using Power BI, SQL, and warehouse management systems.
+          </p>
+          <p>
+            I hold an MFA in Game Development from the Academy of Art University (2015). Today I act as
+            product owner, designer, and architect across a set of original tools and games.
+          </p>
+        </div>
+        <ul class="contact">
+          <li><a href="mailto:basichiro@corenode.nexus">basichiro@corenode.nexus</a></li>
+          <li>
+            <a href="https://www.linkedin.com/in/charliejlovell" rel="me noopener">LinkedIn</a>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="work">
+      <div class="wrap">
+        <h2 class="section-title">Selected work</h2>
+        <div class="grid">
+          <article class="card" id="dot">
+            <figure class="shot">
+              <img
+                src="images/dot.jpg"
+                width="1200"
+                height="938"
+                alt="The dot owner homepage, a dark control board of project cards under a neon hexagon mark."
+              />
+            </figure>
+            <div class="card-body">
+              <h3>dot</h3>
+              <p class="sub">Nexus Control — owner back end</p>
+              <p>
+                dot is the owner back end for my projects. Its homepage is a control board of every
+                product, backed by a status API, an HMAC-gated backend, and an Art Studio queue for
+                local image generation.
+              </p>
+              <p>
+                I designed the system and the security model, and directed AI coding agents to
+                implement them.
+              </p>
+              <p class="tech"><strong>Tech</strong> Next.js, HMAC-gated APIs, local generation queue</p>
+              <p class="source">Source available on request</p>
+            </div>
+          </article>
+
+          <article class="card" id="prime-portal">
+            <figure class="shot">
+              <img
+                src="images/prime-portal.jpg"
+                width="1080"
+                height="1350"
+                alt="Prime Portal’s Club Market Board, with a search bar, about 137,000 cards across several trading-card games, and a meta board of cards seeing play."
+              />
+            </figure>
+            <div class="card-body">
+              <h3>Prime Portal</h3>
+              <p class="sub">Free TCG search lab and digital binder</p>
+              <p>
+                A free, open search lab and digital binder for trading-card games, with a mascot
+                named DEX. It covers about seven games and roughly 137,000 cards, with search, a
+                personal binder, and price history.
+              </p>
+              <p>
+                I designed the product and the data architecture, and directed AI coding agents to
+                build the app.
+              </p>
+              <p class="tech"><strong>Tech</strong> Next.js, Supabase</p>
+              <p class="source">Source available on request</p>
+            </div>
+          </article>
+
+          <article class="card" id="save-point">
+            <figure class="shot">
+              <img
+                src="images/save-point.jpg"
+                width="1200"
+                height="686"
+                alt="A six-angle character turnaround of a consistent cyberpunk figure, produced by the Save Point studio."
+              />
+            </figure>
+            <div class="card-body">
+              <h3>Save Point</h3>
+              <p class="sub">Character generator and game sprite studio</p>
+              <p>
+                Save Point is a character generator and game sprite studio. A self-hosted ComfyUI
+                pipeline, using Qwen-Image-Edit, produces consistent portraits, turnarounds, and
+                sprite-ready art, with Stripe checkout for paid tiers.
+              </p>
+              <p>
+                I designed the pipeline and the product, and directed AI coding agents to wire the
+                studio and checkout.
+              </p>
+              <p class="tech"><strong>Tech</strong> Next.js, self-hosted ComfyUI, Qwen-Image-Edit, Stripe</p>
+              <p class="source">Source available on request</p>
+            </div>
+          </article>
+
+          <article class="card" id="merge-merch">
+            <figure class="shot">
+              <img
+                src="images/merge-merch.jpg"
+                width="1200"
+                height="800"
+                alt="The Merge Merch logo over a sample merge: a colorful apple-skull illustration made by combining two pictures."
+              />
+            </figure>
+            <div class="card-body">
+              <h3>Merge Merch</h3>
+              <p class="sub">Merge two pictures into art for shirts</p>
+              <p>
+                Merge Merch lets people pick two pictures and merge them into new art for shirts. I
+                designed the daily limits, the public gallery, and the terms, and directed AI coding
+                agents to build the storefront and checkout.
+              </p>
+              <p class="tech"><strong>Tech</strong> Next.js, Stripe, print-on-demand</p>
+              <p class="source">Source available on request</p>
+            </div>
+          </article>
+
+          <article class="card" id="arcade">
+            <figure class="shot">
+              <img
+                src="images/arcade.jpg"
+                width="1200"
+                height="675"
+                alt="An in-progress arcade floor: a chibi character stands before neon cabinets including Neon Chase, Void Beast, and Aquatic Rush."
+              />
+            </figure>
+            <div class="card-body">
+              <h3>Arcade</h3>
+              <p class="sub">In progress — a walkable game floor</p>
+              <p>
+                The arcade is a game floor in active development, not a finished product. A player
+                character walks a shared floor and plays cabinets such as Neon Chase, Void Beast,
+                and Aquatic Rush.
+              </p>
+              <p>
+                I am designing the floor, the games, and the player flow, and directing AI coding
+                agents to help build it.
+              </p>
+              <p class="tech"><strong>Tech</strong> Next.js</p>
+              <p class="source">Source available on request</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>© 2026 Charlie Lovell</p>
+        <p>
+          <a href="mailto:basichiro@corenode.nexus">basichiro@corenode.nexus</a>
+          ·
+          <a href="https://www.linkedin.com/in/charliejlovell" rel="me noopener">LinkedIn</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
