@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Merge Merch demo</title>
+    <meta
+      name="description"
+      content="A demo where I merge two sample pictures and preview the design on a shirt, a hoodie, and a tote."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#pick">Skip to pictures</a>
+    <header class="wrap">
+      <p class="back"><a href="../#merge-merch">Back to the portfolio</a></p>
+      <div class="brand">
+        <p class="bulbs" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </p>
+        <h1 aria-label="Merge Merch">
+          <span class="word" aria-hidden="true"><span>M</span><span>e</span><span>r</span><span>g</span><span>e</span></span>
+          <span class="word" aria-hidden="true"><span>M</span><span>e</span><span>r</span><span>c</span><span>h</span></span>
+        </h1>
+      </div>
+      <p class="lede">Pick two pictures. I merge them, then I lay the design on a shirt, a hoodie, and a tote.</p>
+      <p class="note">This is a demo with sample images. I drew these pictures for the page. Nothing leaves your browser.</p>
+    </header>
+
+    <main class="wrap">
+      <section id="pick" aria-labelledby="pick-title">
+        <h2 id="pick-title" class="kicker">Pictures</h2>
+        <p class="hint">The highlighted box is the one I'll fill next. Tap a picture to drop it in.</p>
+        <div class="slots">
+          <button type="button" class="slot" data-slot="0" aria-pressed="true">
+            <span class="empty">Picture 1</span>
+            <img alt="" width="800" height="800" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+          </button>
+          <span class="plus" aria-hidden="true">+</span>
+          <button type="button" class="slot" data-slot="1" aria-pressed="false">
+            <span class="empty">Picture 2</span>
+            <img alt="" width="800" height="800" hidden src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+          </button>
+        </div>
+        <ul class="gallery">
+          <li>
+            <button type="button" class="tile" data-id="apple" aria-pressed="false">
+              <img src="images/sources/apple.png" width="800" height="800" alt="Sample picture of an apple" />
+              <span class="badge" hidden></span>
+              <span class="name">Apple</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tile" data-id="cupcake" aria-pressed="false">
+              <img src="images/sources/cupcake.png" width="800" height="800" alt="Sample picture of a cupcake" />
+              <span class="badge" hidden></span>
+              <span class="name">Cupcake</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tile" data-id="bird" aria-pressed="false">
+              <img src="images/sources/bird.png" width="800" height="800" alt="Sample picture of a bird" />
+              <span class="badge" hidden></span>
+              <span class="name">Bird</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tile" data-id="donut" aria-pressed="false">
+              <img src="images/sources/donut.png" width="800" height="800" alt="Sample picture of a donut" />
+              <span class="badge" hidden></span>
+              <span class="name">Donut</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tile" data-id="scoops" aria-pressed="false">
+              <img src="images/sources/scoops.png" width="800" height="800" alt="Sample picture of ice cream scoops" />
+              <span class="badge" hidden></span>
+              <span class="name">Scoops</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tile" data-id="skull" aria-pressed="false">
+              <img src="images/sources/skull.png" width="800" height="800" alt="Sample picture of a skull with a flower" />
+              <span class="badge" hidden></span>
+              <span class="name">Skull</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tile" data-id="peaks" aria-pressed="false">
+              <img src="images/sources/peaks.png" width="800" height="800" alt="Sample picture of mountains" />
+              <span class="badge" hidden></span>
+              <span class="name">Peaks</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="tile" data-id="headphones" aria-pressed="false">
+              <img src="images/sources/headphones.png" width="800" height="800" alt="Sample picture of a face with headphones" />
+              <span class="badge" hidden></span>
+              <span class="name">Headphones</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="mix" aria-labelledby="mix-title">
+        <h2 id="mix-title" class="kicker">How I mix them</h2>
+        <div class="modes" role="group" aria-label="How to merge">
+          <button type="button" data-style="basic" aria-pressed="true">
+            <strong>Basic</strong>
+            <small>A straight mix. Both pictures stay easy to see.</small>
+          </button>
+          <button type="button" data-style="experimental" aria-pressed="false">
+            <strong>Experimental</strong>
+            <small>A weirder mix. I push the colors around more.</small>
+          </button>
+        </div>
+        <button type="button" class="go" id="merge" disabled>Merge</button>
+        <div id="progress" class="progress" hidden role="status" aria-live="polite">
+          <p id="progress-text">Looking at both pictures…</p>
+          <div class="track"><div class="fill" id="progress-fill"></div></div>
+        </div>
+      </section>
+
+      <section id="result" hidden aria-labelledby="result-title">
+        <h2 id="result-title">Here's what I got.</h2>
+        <figure class="design">
+          <div class="shot">
+            <img id="design-img" width="800" height="800" alt="AI generated art - original vision by BasicHiro" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+            <!-- This credit stays on every merged design. Do not remove it. -->
+            <p class="credit">AI generated art - original vision by BasicHiro</p>
+          </div>
+        </figure>
+
+        <h3 class="clothes-title">On some clothes</h3>
+        <div class="rack" id="rack">
+          <figure class="garment tee">
+            <div class="body">
+              <svg viewBox="0 0 220 250" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  stroke="#241428"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                  d="M78 42c14 22 50 22 64 0l34 16 28 46-36 16-12-28v122H78V92L66 120 30 104 58 58Z"
+                />
+                <path fill="rgba(255,255,255,.16)" d="M58 62 34 100l28 14 10-24Z" />
+                <path fill="rgba(0,0,0,.2)" d="M94 50c8 16 24 16 32 0-8 12-24 12-32 0Z" />
+              </svg>
+              <div class="print">
+                <img width="800" height="800" alt="AI generated art - original vision by BasicHiro" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+                <p class="credit">AI generated art - original vision by BasicHiro</p>
+              </div>
+            </div>
+            <figcaption>Tee</figcaption>
+          </figure>
+
+          <figure class="garment hoodie">
+            <div class="body">
+              <svg viewBox="0 0 220 280" aria-hidden="true">
+                <path fill="currentColor" stroke="#241428" stroke-width="4" stroke-linejoin="round" d="M16 150 62 128 74 186 30 204Z" />
+                <path fill="currentColor" stroke="#241428" stroke-width="4" stroke-linejoin="round" d="M204 150 158 128 146 186 190 204Z" />
+                <path fill="currentColor" stroke="#241428" stroke-width="4" stroke-linejoin="round" d="M64 138h92v118c0 14-18 20-46 20s-46-6-46-20Z" />
+                <path fill="currentColor" fill-rule="evenodd" stroke="#241428" stroke-width="4" stroke-linejoin="round" d="M58 146C58 42 162 42 162 146l-16 2c-2-62-70-62-72-2Z" />
+                <path fill="none" stroke="rgba(0,0,0,.38)" stroke-width="4" stroke-linecap="round" d="M86 142c2-46 46-46 48 0" />
+                <path fill="rgba(0,0,0,.22)" d="M82 196h56v34c0 10-8 16-28 16s-28-6-28-16Z" />
+                <path fill="rgba(255,255,255,.16)" d="M22 154 58 136 66 168 32 182Z" />
+              </svg>
+              <div class="print">
+                <img width="800" height="800" alt="AI generated art - original vision by BasicHiro" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+                <p class="credit">AI generated art - original vision by BasicHiro</p>
+              </div>
+            </div>
+            <figcaption>Hoodie</figcaption>
+          </figure>
+
+          <figure class="garment tote">
+            <div class="body">
+              <svg viewBox="0 0 220 250" aria-hidden="true">
+                <path
+                  d="M74 78c0-36 72-36 72 0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M78 86c0-28 64-28 64 0"
+                  fill="none"
+                  stroke="#241428"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <rect x="46" y="74" width="128" height="148" rx="10" fill="currentColor" stroke="#241428" stroke-width="4" />
+                <path fill="rgba(255,255,255,.14)" d="M54 84h18v128H54Z" />
+              </svg>
+              <div class="print">
+                <img width="800" height="800" alt="AI generated art - original vision by BasicHiro" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+                <p class="credit">AI generated art - original vision by BasicHiro</p>
+              </div>
+            </div>
+            <figcaption>Tote</figcaption>
+          </figure>
+        </div>
+
+        <fieldset class="colors">
+          <legend>Garment color</legend>
+          <div class="swatches" role="group" aria-label="Garment color">
+            <button type="button" class="swatch" data-color="#17171c" aria-label="Black" aria-pressed="true"></button>
+            <button type="button" class="swatch" data-color="#f3efe6" aria-label="Cream" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#ff4f9a" aria-label="Pink" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#24356e" aria-label="Navy" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#1f6a45" aria-label="Green" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#e2a23a" aria-label="Gold" aria-pressed="false"></button>
+            <label class="custom">
+              Custom
+              <input type="color" id="custom-color" value="#17171c" aria-label="Custom garment color" />
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="button" class="again" id="again">Try another pair</button>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>Demo with sample images.</p>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
